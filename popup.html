@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor SEO</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 420px;
+      max-height: 600px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      overflow-y: auto;
+    }
+    
+    .container {
+      background: white;
+      margin: 0;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .header h1 {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+    
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    
+    .score-section {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: bold;
+      position: relative;
+      background: conic-gradient(#667eea var(--score), #e0e0e0 0);
+    }
+    
+    .score-inner {
+      width: 100px;
+      height: 100px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .analyze-btn {
+      width: calc(100% - 40px);
+      margin: 20px;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    .analyze-btn:hover {
+      transform: translateY(-2px);
+    }
+    
+    .analyze-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #e0e0e0;
+      background: #f9f9f9;
+      overflow-x: auto;
+    }
+    
+    .tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-size: 12px;
+      font-weight: 500;
+      color: #666;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+    
+    .tab.active {
+      color: #667eea;
+      border-bottom: 2px solid #667eea;
+      background: white;
+    }
+    
+    .content {
+      padding: 15px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .stat-card {
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .stat-card.blue { background: #e3f2fd; }
+    .stat-card.green { background: #e8f5e9; }
+    .stat-card.purple { background: #f3e5f5; }
+    .stat-card.yellow { background: #fff3e0; }
+    
+    .stat-label {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+    
+    .stat-value {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+    
+    .issue-box {
+      background: #ffebee;
+      border-left: 4px solid #f44336;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+    }
+    
+    .issue-title {
+      font-weight: bold;
+      color: #c62828;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    
+    .issue-list {
+      list-style: none;
+      font-size: 12px;
+      color: #d32f2f;
+    }
+    
+    .issue-list li {
+      margin-bottom: 5px;
+      padding-left: 15px;
+      position: relative;
+    }
+    
+    .issue-list li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+    }
+    
+    .recommendation-box {
+      background: #e3f2fd;
+      border-left: 4px solid #2196f3;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+    }
+    
+    .recommendation-title {
+      font-weight: bold;
+      color: #1565c0;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    
+    .recommendation-list {
+      list-style: none;
+      font-size: 12px;
+      color: #1976d2;
+    }
+    
+    .recommendation-list li {
+      margin-bottom: 5px;
+      padding-left: 15px;
+      position: relative;
+    }
+    
+    .recommendation-list li:before {
+      content: "→";
+      position: absolute;
+      left: 0;
+    }
+    
+    .detail-item {
+      background: #f5f5f5;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    
+    .detail-label {
+      font-weight: bold;
+      color: #666;
+      margin-bottom: 5px;
+    }
+    
+    .detail-value {
+      color: #333;
+      word-break: break-word;
+    }
+    
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    
+    .status-badge.good {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    
+    .status-badge.warning {
+      background: #fff3e0;
+      color: #f57c00;
+    }
+    
+    .status-badge.error {
+      background: #ffebee;
+      color: #c62828;
+    }
+    
+    .export-btn {
+      width: 100%;
+      padding: 10px;
+      background: white;
+      border: 2px solid #667eea;
+      color: #667eea;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: all 0.3s;
+    }
+    
+    .export-btn:hover {
+      background: #667eea;
+      color: white;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #666;
+    }
+    
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #888;
+      border-radius: 3px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🔍 Doctor SEO</h1>
+      <p>Comprehensive SEO Analyzer</p>
+    </div>
+    
+    <button id="analyzeBtn" class="analyze-btn">
+      Analyze This Page
+    </button>
+    
+    <div id="results" style="display: none;">
+      <div class="score-section">
+        <div class="score-circle" id="scoreCircle">
+          <div class="score-inner">
+            <span id="scoreValue">0</span>
+          </div>
+        </div>
+        <div style="font-size: 14px; color: #666;">Overall SEO Score</div>
+      </div>
+      
+      <div class="tabs">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="title">Title</button>
+        <button class="tab" data-tab="meta">Meta</button>
+        <button class="tab" data-tab="jsonld">JSON-LD</button>
+        <button class="tab" data-tab="wcag">WCAG</button>
+      </div>
+      
+      <div id="content" class="content"></div>
+    </div>
+    
+    <div id="loading" class="loading" style="display: none;">
+      <div class="spinner"></div>
+      <p>Analyzing page...</p>
+    </div>
+    
+    <div id="empty" class="empty-state">
+      <p>Click "Analyze This Page" to start</p>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

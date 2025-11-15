@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Doctor SEO",
+  "version": "1.0.0",
+  "description": "Comprehensive SEO analyzer untuk optimasi website dengan AI Agent",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "logo.apng",
+      "48": "logo.apng",
+      "128": "logo.apng"
+    }
+  },
+  "icons": {
+    "16": "logo.apng",
+    "48": "logo.apng",
+    "128": "logo.apng"
+  }
+}
